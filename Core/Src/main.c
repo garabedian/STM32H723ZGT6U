@@ -607,7 +607,7 @@ static void MX_TIM1_Init(void)
 
     htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
 
-    // 🎯 CHANGE FREQUENCY HERE
+    // 🎯 CHANGE FREQUENCY HERE & CALCULATE DUTY CYCLE
     htim1.Init.Period = 12799;
     // Current: 12799 = 5.00 kHz
     // Try: 6399 for 10 kHz, 1279 for 50 kHz, 63999 for 1 kHz
@@ -626,7 +626,7 @@ static void MX_TIM1_Init(void)
      */
     sConfigOC.OCMode = TIM_OCMODE_PWM1;              // PWM mode 1: active when CNT < CCR1
 
-    // 📊 CHANGE DUTY CYCLE HERE
+    // 📊 CHANGE DUTY CYCLE HERE WITH CALCULATED FOR THE FREQUENCY
     sConfigOC.Pulse = 6400;
     // Current: 6400 = 50.0% duty (for Period = 12799)
     // Try: 1280 for 10%, 3200 for 25%, 9600 for 75%, 11520 for 90%

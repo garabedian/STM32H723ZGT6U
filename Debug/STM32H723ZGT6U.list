@@ -1280,7 +1280,7 @@ static void MX_TIM1_Init(void)
  8000adc:	2200      	movs	r2, #0
  8000ade:	609a      	str	r2, [r3, #8]
 
-    // 🎯 CHANGE FREQUENCY HERE
+    // 🎯 CHANGE FREQUENCY HERE & CALCULATE DUTY CYCLE
     htim1.Init.Period = 12799;
  8000ae0:	4b2a      	ldr	r3, [pc, #168]	@ (8000b8c <MX_TIM1_Init+0x104>)
  8000ae2:	f243 12ff 	movw	r2, #12799	@ 0x31ff
@@ -1318,7 +1318,7 @@ static void MX_TIM1_Init(void)
  8000b0a:	2360      	movs	r3, #96	@ 0x60
  8000b0c:	63fb      	str	r3, [r7, #60]	@ 0x3c
 
-    // 📊 CHANGE DUTY CYCLE HERE
+    // 📊 CHANGE DUTY CYCLE HERE WITH CALCULATED FOR THE FREQUENCY
     sConfigOC.Pulse = 6400;
  8000b0e:	f44f 53c8 	mov.w	r3, #6400	@ 0x1900
  8000b12:	643b      	str	r3, [r7, #64]	@ 0x40
